@@ -34,6 +34,10 @@ Claude (web and desktop): Settings → Connectors → Add custom connector. Chat
 
 Loti Pet — агент звонит вам на iPhone, когда без вас дальше не продвинуться: нужен доступ, решение или следующая задача. Звонок приходит как обычный, ответ голосом возвращается агенту. Установка в Claude Code — две команды выше, в других ассистентах — адрес `https://loti.tenzo.run/mcp`.
 
+## Privacy
+
+Privacy policy: https://loti.tenzo.run/privacy
+
 ## License
 
 MIT
