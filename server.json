@@ -1,0 +1,15 @@
+{
+    "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+    "name": "run.tenzo.loti/loti-pet",
+    "title": "Loti Pet",
+    "description": "Your agent phones you on your iPhone when it needs an answer, a decision or the next task.",
+    "version": "1.0.0",
+    "websiteUrl": "https://github.com/tenzo-run/loti-pet-plugin",
+    "repository": { "url": "https://github.com/tenzo-run/loti-pet-plugin", "source": "github" },
+    "remotes": [
+        {
+            "type": "streamable-http",
+            "url": "https://loti.tenzo.run/mcp"
+        }
+    ]
+}

@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "loti-pet": {
+            "type": "http",
+            "url": "https://loti.tenzo.run/mcp"
+        }
+    }
+}

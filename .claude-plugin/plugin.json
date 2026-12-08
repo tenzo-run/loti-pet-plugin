@@ -1,0 +1,10 @@
+{
+    "name": "loti-pet",
+    "version": "1.0.0",
+    "description": "Your agent phones you on your iPhone when it needs an answer: access, a decision, or the next task.",
+    "author": { "name": "Tenzo", "url": "https://github.com/tenzo-run" },
+    "homepage": "https://github.com/tenzo-run/loti-pet-plugin",
+    "repository": "https://github.com/tenzo-run/loti-pet-plugin",
+    "license": "MIT",
+    "keywords": ["phone", "call", "iphone", "voice", "notifications", "human-in-the-loop"]
+}
