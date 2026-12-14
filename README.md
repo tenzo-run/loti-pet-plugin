@@ -1,6 +1,6 @@
 # Loti Pet
 
-Your agent phones you on your iPhone when it needs you: an access key, a decision, an approval before something risky, or the next task once the work is done. The call rings like a normal phone call, even on the lock screen. You answer by voice, and your words go straight back to the agent.
+Your agent phones you on your iPhone when it needs you to complete an access step, make a decision, or choose what to do next. The call rings like a normal phone call, even on the lock screen. You answer by voice, and your words go straight back to the agent.
 
 ## Install in Claude Code
 
@@ -32,9 +32,11 @@ Claude (web and desktop): Settings → Connectors → Add custom connector. Chat
 
 ## Русский
 
-Loti Pet — агент звонит вам на iPhone, когда без вас дальше не продвинуться: нужен доступ, решение или следующая задача. Звонок приходит как обычный, ответ голосом возвращается агенту. Установка в Claude Code — две команды выше, в других ассистентах — адрес `https://loti.tenzo.run/mcp`.
+Loti Pet — агент звонит вам на iPhone, когда без вас дальше не продвинуться: нужен доступ, решение или следующая задача. Звонок приходит как обычный, ответ голосом возвращается агенту. Не диктуйте пароли, ключи и коды: подтвердите только, что настроили доступ обычным способом. Установка в Claude Code — две команды выше, в других ассистентах — адрес `https://loti.tenzo.run/mcp`.
 
 ## Privacy
+
+Calls can be transcribed. Never share passwords, secret keys, or verification codes by voice or in a reply. Complete access steps in the usual sign-in flow or secret manager and tell the agent only when you're done.
 
 Privacy policy: https://loti.tenzo.run/privacy
 
