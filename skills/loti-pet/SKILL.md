@@ -1,6 +1,6 @@
 ---
 name: loti-pet
-description: Phone the user on their iPhone via the loti-pet MCP tools when you are blocked on them (access, login, API token, permission, decision), when a milestone is done and you need the next task, or when something important needs their attention. Use notify_user for FYI updates.
+description: Phone the user on their iPhone via the loti-pet MCP tools when you are blocked on them (an access step, permission, or decision), when a milestone is done and you need the next task, or when something important needs their attention. Use notify_user for FYI updates.
 ---
 
 # Calling the user with loti-pet
@@ -16,7 +16,7 @@ The `loti-pet` MCP server rings the user's iPhone like a normal phone call. Two 
 
 Call when you cannot make good progress without the human:
 
-- you need **access**: a login, an API key/token, an SSH key, an invite, a permission, a payment;
+- you need the user to **complete an access step** in the normal sign-in, permission, or project setup flow;
 - you need a **decision**: choose between options, approve something risky, irreversible, costly or public;
 - you **finished** a milestone or the whole task and need to know what to do next;
 - something **important** happened that they must know now (prod is down, data loss risk, a blocker).
@@ -30,23 +30,24 @@ For FYI updates that need no answer (progress, background job finished), use `no
 
 ```
 call_user(
-  reason="Need Stripe live API key",              # <= 80 chars, shown on the call screen
-  message="Project kainar: checkout is done and tested in test mode. To go live I need the Stripe live secret key (sk_live_…). Options: 1) you dictate it now, 2) you put it in 1Password item 'Stripe kainar' and I read it from there (recommended). Also: should I deploy to production right after?",
-  agent_name="Claude Code · kainar"                # agent + project
+  reason="Staging access needed",                 # <= 80 chars, shown on the call screen
+  message="The staging checks are blocked on access. Please grant staging access in the project dashboard. Let me know when it's done, or say if I should skip the checks.",
+  agent_name="Coding assistant"
 )
 ```
 
 - `message` is everything the voice assistant knows: project, what you did, what exactly you need,
   options with your recommendation, the answer format you expect. Batch related questions into one call.
-- Prefer asking the user to put secrets somewhere you can read them over dictating long tokens by voice.
+- Never include or request passwords, API tokens, private keys, recovery codes, or verification codes in a call, notification, or text reply. Do not ask the user to dictate, paste, or send them. Calls can be transcribed.
+- If access is missing, name what is blocked and direct the user to the normal sign-in flow, dashboard, or secret manager. Ask only for confirmation that setup is done, then check access through the normal workflow.
+- If someone starts sharing a secret, ask them to stop. Do not repeat it or copy it into summaries, notes, or follow-up tool calls. If a real credential was spoken, tell the user it may have been captured and direct them to revoke or rotate it through the provider.
 - `urgency="high"` only for real emergencies.
 
 ## Handling the result
 
 The tool blocks up to `wait_seconds` (default 45, max 50) and returns `{call_id, status, summary, user_instructions, transcript, replied_text}`.
 
-- `completed` → act on `summary` and **follow `user_instructions`** (they often contain new tasks). Check the
-  `transcript` if the summary is empty or ambiguous.
+- `completed` → use `summary` and `user_instructions` to understand the user's reply. Check the `transcript` only if needed to clarify it. A call is not a substitute for any separate approval required by the client or action.
 - `replied` → the user answered by text: `replied_text`.
 - `queued` / `ringing` / `active` → still in progress: call `get_call_result(call_id)` again and keep calling it until
   the status is final. A conversation can take 10+ minutes; never give up while it is `active`.
@@ -61,10 +62,10 @@ If you no longer need an answer to a waiting call, `cancel_call(call_id)`.
 ## Direct mode: talk yourself
 
 ```
-r = call_user(reason="Deploy question", mode="direct", agent_name="Claude Code · kainar",
-              first_message="Hi, it's Claude from kainar. The build is ready. Deploy to production now?")
-# r.status "active", r.live = {status:"replied", user_said:"yes, but after six"}
-r = say(call_id, "Got it, I'll deploy at six and message you when it's done. Anything else?")
+r = call_user(reason="Demo format", mode="direct", agent_name="Coding assistant",
+              first_message="The demo is ready. Would you prefer a short recording or a written walkthrough?")
+# r.status "active", r.live = {status:"replied", user_said:"a short recording"}
+r = say(call_id, "Got it. I'll prepare a short recording.")
 # r = {status:"replied", user_said:"no, that's all", interrupted:false}
 hang_up(call_id, goodbye_text="Great, bye!")
 ```
